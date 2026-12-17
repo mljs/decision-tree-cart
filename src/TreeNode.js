@@ -112,12 +112,28 @@ export default class TreeNode {
       return a[0] - b[0];
     });
 
-    for (let i = 1; i < arr.length; ++i) {
-      if (arr[i - 1][1] !== arr[i][1]) {
+    // Tied values move together. A single pair of labels at the boundary
+    // cannot tell us whether either group contains different targets.
+    let previousMixed = false;
+    for (let start = 0; start < arr.length; ) {
+      const [value, target] = arr[start];
+      let end = start + 1;
+      let mixed = false;
+      while (end < arr.length && arr[end][0] === value) {
+        if (arr[end][1] !== target) mixed = true;
+        end++;
+      }
+
+      if (
+        start > 0 &&
+        (previousMixed || mixed || arr[start - 1][1] !== target)
+      ) {
         splitValues.push(
-          splitFunctions[this.splitFunction](arr[i - 1][0], arr[i][0]),
+          splitFunctions[this.splitFunction](arr[start - 1][0], value),
         );
       }
+      previousMixed = mixed;
+      start = end;
     }
 
     return splitValues;
