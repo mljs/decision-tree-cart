@@ -35,6 +35,7 @@ describe('Decision Tree Classifier', () => {
     let newResult = newClassifier.predict(trainingSet);
 
     expect(newResult).toStrictEqual(result);
+    expect(JSON.parse(JSON.stringify(newClassifier))).toStrictEqual(model);
   });
 
   it('Check matrix transpose view', () => {
