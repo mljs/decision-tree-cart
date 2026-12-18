@@ -230,6 +230,11 @@ export default class TreeNode {
    * @param {object} node - parameters of the current node and the children.
    */
   setNodeParameters(node) {
+    this.splitValue = node.splitValue;
+    this.splitColumn = node.splitColumn;
+    this.gain = node.gain;
+    this.numberSamples = node.numberSamples;
+
     if (node.distribution !== undefined) {
       this.distribution =
         node.distribution.constructor === Array
@@ -237,9 +242,6 @@ export default class TreeNode {
           : node.distribution;
     } else {
       this.distribution = undefined;
-      this.splitValue = node.splitValue;
-      this.splitColumn = node.splitColumn;
-      this.gain = node.gain;
 
       this.left = new TreeNode(this);
       this.right = new TreeNode(this);
