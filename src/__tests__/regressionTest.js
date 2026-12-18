@@ -29,6 +29,7 @@ describe('Decision tree regression', () => {
     let newEstimations = newClassifier.predict(x);
 
     expect(newEstimations).toStrictEqual(estimations);
+    expect(JSON.parse(JSON.stringify(newClassifier))).toStrictEqual(model);
   });
 
   it('Check transpose view', () => {
